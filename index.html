@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>صحتي — يومك وأكلك ومشيك</title>
+<meta name="theme-color" content="#070B10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="صحتي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=20261225d">
+</head>
+<body>
+
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">ص</div>
+      <div>
+        <h1>صحتي</h1>
+        <span id="todayLabel">—</span>
+      </div>
+    </div>
+    <div class="pill" id="streakPill">🔥 0 يوم</div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <section class="page on" id="p-home">
+    <div class="card hero">
+      <div class="ring">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#34E5A0"/><stop offset="100%" stop-color="#12B886"/>
+          </linearGradient></defs>
+          <circle class="bg" cx="52" cy="52" r="45" fill="none" stroke-width="8"/>
+          <circle class="fg" id="homeRing" cx="52" cy="52" r="45" fill="none" stroke-width="8"
+                  stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+        </svg>
+        <b id="ringTxt">0<small>كم</small></b>
+      </div>
+      <div class="heroTxt">
+        <h3 id="greet">أهلاً يا محمد</h3>
+        <p id="greetSub">هدف النهاردة ٥ كم. ابدأ مشي وأنا أرسم الطريق.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="stat" style="animation-delay:.05s">
+        <div class="k">🍽️ أكلت النهاردة</div>
+        <div class="v" id="homeKcal">0 <small>/ 1900 كالوري</small></div>
+        <div class="bar"><i id="homeKcalBar"></i></div>
+      </div>
+      <div class="stat" style="animation-delay:.1s">
+        <div class="k">🥩 بروتين</div>
+        <div class="v" id="homeProt">0 <small>/ 150 جم</small></div>
+        <div class="bar blue"><i id="homeProtBar"></i></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>المشي <small id="homeWalkSub">0 كم</small></h2>
+      <div class="walkStats" style="margin-top:0">
+        <div><b id="homeWalkKm">0</b><span>كم النهاردة</span></div>
+        <div><b id="homeWalkMin">0</b><span>دقيقة</span></div>
+        <div><b id="homeWalkKcal">0</b><span>كالوري محروق</span></div>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="go('walk')">🚶 ابدأ المشي</button>
+    </div>
+
+    <div class="card">
+      <h2>سجل اليوم <small id="logState">لسه فاضي</small></h2>
+      <div class="water" style="margin-bottom:10px">
+        <span>💧 مياه</span>
+        <div class="b">
+          <button onclick="addWater(-1)">−</button>
+          <b id="waterCount">0</b>
+          <button onclick="addWater(1)">+</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="stat" style="padding:12px">
+          <div class="k">😴 النوم</div>
+          <div class="v" style="font-size:15px" id="sleepVal">—</div>
+        </div>
+        <div class="stat" style="padding:12px">
+          <div class="k">⚡ الطاقة</div>
+          <div class="v" style="font-size:15px" id="energyVal">—</div>
+        </div>
+      </div>
+      <button class="btn ghost" style="margin-top:12px" onclick="openDayLog()">✍️ عدّل سجل اليوم</button>
+    </div>
+
+    <div class="card">
+      <h2>آخر ٧ أيام <small>المشي</small></h2>
+      <div class="bars7" id="bars7"></div>
+    </div>
+  </section>
+
+  <!-- ============ MEALS ============ -->
+  <section class="page" id="p-meals">
+    <div class="daynav">
+      <button onclick="shiftDay(1)">‹</button>
+      <div class="d" id="mealDay">النهاردة</div>
+      <button onclick="shiftDay(-1)">›</button>
+    </div>
+    <div class="totalBar">
+      <div><b id="mKcal">0</b><span>كالوري</span></div>
+      <div><b id="mProt">0</b><span>بروتين جم</span></div>
+      <div><b id="mLeft">0</b><span>الباقي</span></div>
+    </div>
+    <div id="mealList"></div>
+  </section>
+
+  <!-- ============ WALK ============ -->
+  <section class="page" id="p-walk">
+    <div id="map"></div>
+    <div class="walkStats">
+      <div><b id="wKm">0.00</b><span>كم</span></div>
+      <div><b id="wTime">00:00</b><span>الوقت</span></div>
+      <div><b id="wPace">—</b><span>دقيقة/كم</span></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px">
+        <span id="wState" style="color:var(--dim)">جاهز تبدأ</span>
+        <span id="wGoal" style="color:var(--mint)">الهدف ٥ كم</span>
+      </div>
+      <div class="bar"><i id="wBar"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="wBtn" onclick="toggleWalk()">▶ ابدأ المشي</button>
+        <button class="btn ghost" id="wSave" style="display:none;flex:0 0 46%" onclick="finishWalk()">✅ خلصت</button>
+      </div>
+      <p class="hint" id="wHint" style="margin:10px 0 0">سيب الشاشة مفتوحة أثناء المشي — الآيفون بيوقف تحديد الموقع لو قفلت الصفحة.</p>
+    </div>
+    <div class="card">
+      <h2>مشي النهاردة <small id="wToday">0 كم</small></h2>
+      <div class="list" id="walkList"></div>
+      <button class="btn ghost sm" style="margin-top:10px;width:100%" onclick="manualWalk()">➕ إضافة مشي يدوي</button>
+    </div>
+  </section>
+
+  <!-- ============ RECIPES ============ -->
+  <section class="page" id="p-recipes">
+    <div class="chips" id="rChips"></div>
+    <div class="rcards" id="rGrid"></div>
+    <button class="btn ghost" style="margin-top:16px" onclick="openBook()">📕 كتاب الوصفات الكامل (PDF)</button>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="page" id="p-settings">
+    <div class="card">
+      <h2>أهدافك</h2>
+      <div class="field"><label>هدف المشي اليومي (كم)</label><input type="number" step="0.5" min="0.5" id="sGoal"></div>
+      <div class="field"><label>هدف السعرات اليومي (كالوري)</label><input type="number" step="50" id="sKcal"></div>
+      <div class="field"><label>هدف البروتين (جم)</label><input type="number" step="5" id="sProt"></div>
+      <div class="field"><label>وزنك الحالي (كجم)</label><input type="number" step="0.1" id="sWeight"></div>
+      <button class="btn" onclick="saveSettings()">حفظ</button>
+    </div>
+    <div class="card">
+      <h2>النسخة الاحتياطية</h2>
+      <p class="hint" style="margin:0 0 12px">بياناتك محفوظة على تليفونك بس. اعمل نسخة احتياطية كل فترة عشان متضيعش لو مسحت بيانات المتصفح.</p>
+      <div class="row">
+        <button class="btn ghost" onclick="exportData()">⬇️ تصدير</button>
+        <button class="btn ghost" onclick="document.getElementById('impFile').click()">⬆️ استيراد</button>
+      </div>
+      <input type="file" id="impFile" accept="application/json" style="display:none" onchange="importData(this)">
+    </div>
+    <div class="card">
+      <h2>على الآيفون</h2>
+      <ol style="font-size:12.5px;line-height:2;color:#D3E2DF;padding-inline-start:18px;margin:0">
+        <li>افتح الرابط في <b>Safari</b>.</li>
+        <li>دوس زرار المشاركة <b>⬆️</b> تحت.</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+        <li>هتلاقي أيقونة «صحتي» مع تطبيقاتك.</li>
+      </ol>
+      <p class="hint" style="margin-top:10px">لازم تسمح بالموقع (Location) أول مرة تبدأ مشي، من Settings › Safari › Location.</p>
+    </div>
+    <div class="card">
+      <h2>عن التطبيق</h2>
+      <p class="hint">صحتي — تسجيل يومك وأكلك، هدف مشي بالكيلومتر مع خريطة الطريق، وكتاب وصفات صحية. كل البيانات على جهازك، مفيش حساب ولا سيرفر.</p>
+      <button class="btn danger sm" style="margin-top:10px;width:100%" onclick="wipe()">🗑️ مسح كل البيانات</button>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs">
+  <div class="inner">
+    <button class="on" data-tab="home" onclick="go('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>الرئيسية</button>
+    <button data-tab="meals" onclick="go('meals')">
+      <svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 10v11"/><path d="M17 3c-1.5 2-2 4-2 6 0 1.7 1 2.5 2 2.5s2-.8 2-2.5c0-2-.5-4-2-6z"/><path d="M17 11.5V21"/></svg>الأكل</button>
+    <button data-tab="walk" onclick="go('walk')">
+      <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M11 8 9 13l-2 1"/><path d="m11 8 3 2 1 4 2 6"/><path d="m11 13-1 4-2 4"/></svg>المشي</button>
+    <button data-tab="recipes" onclick="go('recipes')">
+      <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg>الوصفات</button>
+    <button data-tab="settings" onclick="go('settings')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.6 0z"/></svg>إعدادات</button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet">
+  <div class="bd" onclick="closeSheet()"></div>
+  <div class="pn" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js?v=20261225d"></script>
+<script src="recipes.js?v=20261225d"></script>
+<script src="app.js?v=20261225d"></script>
+<script src="app2.js?v=20261225d"></script>
+</body>
+</html>

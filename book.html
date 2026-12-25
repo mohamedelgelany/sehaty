@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>كتاب الوصفات الصحية — صحتي</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", serif; color: #10231C; margin: 0; font-size: 11.5pt; line-height: 1.75; }
+  h1,h2,h3 { font-family: "Noto Kufi Arabic", sans-serif; margin: 0; }
+  .cover { height: 296mm; width: 210mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always;
+           background: linear-gradient(160deg,#0B3B2C 0%,#0E5A41 55%,#127A57 100%); color: #EAFBF3;
+           padding: 34mm 22mm; position: relative; overflow: hidden; }
+  .cover:after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+                 background: rgba(52,229,160,.20); filter: blur(40px); left: -120px; bottom: -140px; }
+  .cover .kicker { font-family: "Noto Kufi Arabic"; font-size: 11pt; letter-spacing: 2px; color: #7BF0C2; }
+  .cover h1 { font-size: 44pt; line-height: 1.25; margin: 8mm 0 4mm; }
+  .cover p { font-size: 13pt; color: #C6EFDD; max-width: 120mm; margin: 0 0 3mm; }
+  .cover .badges { display: flex; gap: 4mm; margin-top: 12mm; flex-wrap: wrap; }
+  .cover .badges span { border: 1px solid rgba(255,255,255,.35); border-radius: 20px; padding: 2mm 5mm; font-size: 10.5pt; color: #EAFBF3; }
+  .cover .foot { position: absolute; bottom: 22mm; right: 22mm; left: 22mm; display: flex; justify-content: space-between;
+                 font-size: 10pt; color: #9EDCC4; border-top: 1px solid rgba(255,255,255,.18); padding-top: 4mm; }
+  .intro { page-break-after: always; }
+  .intro h2 { font-size: 20pt; color: #0E5A41; margin-bottom: 6mm; }
+  .intro .lead { font-size: 12pt; color: #2C4A40; margin-bottom: 8mm; }
+  .grid3 { display: flex; gap: 4mm; margin-bottom: 8mm; }
+  .box { flex: 1; border: 1px solid #CFE6DC; border-radius: 5mm; padding: 4mm; background: #F4FBF7; }
+  .box b { font-family: "Noto Kufi Arabic"; display: block; font-size: 16pt; color: #0E5A41; }
+  .box span { font-size: 10pt; color: #4A6B60; }
+  .rules li { margin-bottom: 2.5mm; }
+  .rules { padding-inline-start: 6mm; }
+  .rules b { color: #0E5A41; }
+  .rec { border: 1px solid #D5E9E0; border-radius: 5mm; padding: 6mm; margin-bottom: 6mm; page-break-inside: avoid; }
+  .rec header { display: flex; gap: 4mm; align-items: flex-start; border-bottom: 1px dashed #CFE6DC; padding-bottom: 3mm; margin-bottom: 3mm; }
+  .rec .num { font-family: "Noto Kufi Arabic"; font-size: 13pt; color: #127A57; background: #EAF9F1; border-radius: 3mm; padding: 1mm 3mm; }
+  .rec h2 { font-size: 14pt; color: #0B3B2C; }
+  .rec .meta { font-size: 9.5pt; color: #5B7A6E; margin-top: 1mm; }
+  .rec .cols { display: flex; gap: 7mm; }
+  .rec .col { flex: 1; }
+  .rec h3 { font-size: 10.5pt; color: #127A57; margin-bottom: 1.5mm; }
+  .rec ul, .rec ol { margin: 0; padding-inline-start: 5mm; font-size: 10.5pt; }
+  .rec li { margin-bottom: 1.2mm; }
+  .rec .tip { margin-top: 3mm; background: #F1F7FF; border: 1px solid #D3E2FA; color: #2B4A7A;
+              border-radius: 3mm; padding: 2.5mm 4mm; font-size: 9.5pt; }
+  .shop { page-break-before: always; }
+  .shop h2 { font-size: 20pt; color: #0E5A41; margin-bottom: 5mm; }
+  .shop .cols2 { display: flex; gap: 8mm; }
+  .shop ul { padding-inline-start: 5mm; font-size: 11pt; }
+  .shop li { margin-bottom: 1.5mm; }
+  .endnote { margin-top: 8mm; font-size: 9.5pt; color: #6A857A; border-top: 1px solid #D5E9E0; padding-top: 3mm; }
+</style></head>
+<body>
+
+<section class="cover">
+  <div class="kicker">صحتي · HEALTHY RECIPES</div>
+  <h1>كتاب الوصفات<br>الصحية</h1>
+  <p>16 وصفة بيتية سهلة — بروتين عالي، سكر قليل، وبدون عيش أو زيوت. معمولة على مقاس هدفك اليومي.</p>
+  <div class="badges"><span>بروتين عالي</span><span>بدون سكر</span><span>بدون عيش</span><span>بدون زيوت</span></div>
+  <div class="foot"><span>١٩٠٠ كالوري · ١٥٠ جم بروتين</span><span>ديسمبر ٢٠٢٦</span></div>
+</section>
+
+<section class="intro">
+  <h2>قواعد الخطة</h2>
+  <p class="lead">الفكرة بسيطة: بروتين في كل وجبة، خضار كتير، نشويات قليلة ومحسوبة، ومفيش سكر ولا زيوت ولا أكل بره البيت.</p>
+  <div class="grid3">
+    <div class="box"><b>1900</b><span>كالوري في اليوم</span></div>
+    <div class="box"><b>150 جم</b><span>بروتين في اليوم</span></div>
+    <div class="box"><b>2.5–3 لتر</b><span>مياه في اليوم</span></div>
+  </div>
+  <ul class="rules">
+    <li><b>الفطار:</b> بروتين + خضار. بيض أو فول أو قريش، من غير عيش.</li>
+    <li><b>الغدا:</b> ٢٠٠ جم بروتين (فراخ/سمك/لحم) + ٥ ملاعق رز أو بطاطس مسلوقة + سلطة كبيرة.</li>
+    <li><b>العشا:</b> خفيف — زبادي أو بيض أو تونة أو قريش مع خضار.</li>
+    <li><b>بين الوجبات:</b> لوز أو زبادي أو شيك لبن وموز لو حسيت بجوع.</li>
+    <li><b>القهوة:</b> كوباية واحدة بعد الغدا بساعة، ومش بعد ٤ العصر.</li>
+    <li><b>بعد الغدا:</b> ١٥ دقيقة راحة بالظبط، وبعدها مشي ٥ دقايق — ده بيقتل الهبوط اللي بتحس بيه.</li>
+    <li><b>المشي:</b> ٥ كم في اليوم كهدف، وسجّلها في التطبيق على الخريطة.</li>
+  </ul>
+</section>
+
+
+  <article class="rec">
+    <header>
+      <div class="num">01</div>
+      <div class="ttl"><h2>بيض مسلوق بالخضار</h2>
+        <div class="meta">فطار · 10 دقيقة · 250 كالوري · 20 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٣ بيضات مسلوقة</li><li>خيار وطماطم مقطعة</li><li>ملح وفلفل وكمون</li><li>ليمون</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>اسلق البيض ٨ دقايق في مياه مغلية.</li><li>قطّع الخضار في طبق واسع.</li><li>قطّع البيض فوقه ورش الملح والكمون والليمون.</li><li>كلها فوراً وهي دافية.</li></ol>
+      </div>
+    </div>
+    <div class="tip">ده أسرع فطار بروتين عالي: ٢٠ جم بروتين في ١٠ دقايق.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">02</div>
+      <div class="ttl"><h2>أومليت فراخ وجبنة قريش</h2>
+        <div class="meta">فطار · 15 دقيقة · 330 كالوري · 38 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٢ بيضة</li><li>٨٠ جم صدر فراخ مسلوق ومفتت</li><li>٣ ملاعق جبنة قريش</li><li>بصل أخضر وفلفل ألوان</li><li>رشة ملح وفلفل أسود</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>اضرب البيض مع الملح والفلفل.</li><li>حمّي طاسة تيفال على نار متوسطة من غير زيت.</li><li>اسكب البيض وسيبه يتماسك دقيقتين.</li><li>حط الفراخ والقريش والخضار على نص الطاسة واطويها.</li><li>غطيها دقيقة واطفي النار.</li></ol>
+      </div>
+    </div>
+    <div class="tip">الطاسة التيفال بتمنع الالتصاق من غير نقطة زيت.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">03</div>
+      <div class="ttl"><h2>فراخ مشوية بالليمون والزعتر</h2>
+        <div class="meta">غدا · 45 دقيقة · 290 كالوري · 48 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٢٠٠ جم صدر فراخ</li><li>عصير ليمونة</li><li>ملعقة زعتر جاف</li><li>٣ فصوص توم مفروم</li><li>ملح وفلفل</li><li>فلفل ألوان وبصل</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>تبّل الفراخ بالليمون والتوم والزعتر والملح والفلفل وسيبها ٢٠ دقيقة.</li><li>حطها في صينية مع البصل والفلفل وغطيها بورق زبدة.</li><li>ادخلها فرن ٢٠٠° لمدة ٢٥ دقيقة.</li><li>شيل الورق وآخر ٥ دقايق سيبها تتحمّر.</li></ol>
+      </div>
+    </div>
+    <div class="tip">التبليل بالليمون بينضّف طعم الفراخ وبيخليها طرية.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">04</div>
+      <div class="ttl"><h2>كفتة فراخ بالفرن</h2>
+        <div class="meta">غدا · 40 دقيقة · 320 كالوري · 42 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٥٠٠ جم فراخ مفرومة</li><li>بصلة مبشورة ومصفاة</li><li>٢ فص توم</li><li>بقدونس مفروم</li><li>بهارات وملح وفلفل</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>اعصر البصل من مياهه عشان الكفتة تتماسك.</li><li>اخلط كل المكونات وسبها ١٥ دقيقة في التلاجة.</li><li>شكّلها أصابع وحطها على شبكة في صينية.</li><li>فرن ٢٠٠° لمدة ٢٥ دقيقة مع التقليب مرة.</li></ol>
+      </div>
+    </div>
+    <div class="tip">الشبكة بتخلي الدهون تنزل بعيد عن الكفتة.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">05</div>
+      <div class="ttl"><h2>سمك بلطي مشوي بالكمون</h2>
+        <div class="meta">غدا · 35 دقيقة · 260 كالوري · 44 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>سمكة بلطي منظفة</li><li>ليمون وكمون وكزبرة</li><li>توم وملح وفلفل</li><li>فلفل أخضر وطماطم حلقات</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>اعمل شقوق في السمكة وحط فيها التوم والكمون والليمون.</li><li>حط حلقات الطماطم والفلفل تحتها وفوقها.</li><li>غطيها بورق زبدة وفرن ٢٠٠° لمدة ٢٥ دقيقة.</li><li>آخر ٥ دقايق شيل الورق عشان تتحمّر.</li></ol>
+      </div>
+    </div>
+    <div class="tip">السمك البلطي بروتين كامل وسعره أرخص من الفراخ.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">06</div>
+      <div class="ttl"><h2>تونة بسلطة الزبادي</h2>
+        <div class="meta">عشا · 8 دقيقة · 280 كالوري · 32 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>علبة تونة مصفاة</li><li>٤ ملاعق زبادي طبيعي</li><li>خيار وبصل أخضر مقطع</li><li>ليمون وملح وفلفل أسود</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>صفّي التونة من الزيت أو المياه.</li><li>اخلطها بالزبادي والليمون والملح والفلفل.</li><li>ضيف الخيار والبصل الأخضر وقلّب.</li><li>قدمها مع خس أو خضار طازة.</li></ol>
+      </div>
+    </div>
+    <div class="tip">الزبادي بديل المايونيز: بروتين أكتر وسعرات أقل بكتير.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">07</div>
+      <div class="ttl"><h2>شوربة عدس بالليمون</h2>
+        <div class="meta">غدا · 30 دقيقة · 300 كالوري · 20 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>كوباية عدس أصفر</li><li>بصلة وجزر</li><li>٢ فص توم</li><li>كمون وملح</li><li>ليمون</li><li>مياه ٤ أكواب</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>اغسل العدس وحطه مع البصل والجزر والتوم والمياه.</li><li>اسلق ٢٠ دقيقة لحد ما كله يلين.</li><li>اضربها بالخلاط أو سيبها حبوب.</li><li>ضيف الكمون والملح والليمون قبل التقديم.</li></ol>
+      </div>
+    </div>
+    <div class="tip">العدس + الليمون بيساعدوا على امتصاص الحديد.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">08</div>
+      <div class="ttl"><h2>فول مدمس بالليمون والكمون</h2>
+        <div class="meta">فطار · 12 دقيقة · 220 كالوري · 15 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>كوباية فول مسلوق</li><li>ليمون وكمون</li><li>فلفل أخضر وطماطم</li><li>ملح وفلفل أسود</li><li>بقدونس</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>سخّن الفول بمياهه على نار هادية.</li><li>اهرسه بالشوكة مش بالخلاط عشان يبقى فيه قوام.</li><li>ضيف الليمون والكمون والملح.</li><li>زيّن بالطماطم والفلفل والبقدونس.</li></ol>
+      </div>
+    </div>
+    <div class="tip">من غير زيت خالص: الليمون والكمون بيدّوا الطعم كله.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">09</div>
+      <div class="ttl"><h2>زبادي بالشوفان والموز</h2>
+        <div class="meta">سناك · 5 دقيقة · 310 كالوري · 20 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>١٧٠ جم زبادي يوناني</li><li>٣ ملاعق شوفان</li><li>نص موزة حلقات</li><li>رشة قرفة</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>حط الشوفان في الزبادي وسبه ٥ دقايق يلين.</li><li>ضيف حلقات الموز والقرفة.</li><li>قلّب وكلها بارد.</li></ol>
+      </div>
+    </div>
+    <div class="tip">قرفة بدل السكر: طعم حلو من غير سعرات.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">10</div>
+      <div class="ttl"><h2>جبنة قريش بالطماطم والخيار</h2>
+        <div class="meta">عشا · 5 دقيقة · 180 كالوري · 16 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>١٥٠ جم جبنة قريش</li><li>طماطم وخيار</li><li>زعتر جاف وملح</li><li>ليمون</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>قطّع الطماطم والخيار مكعبات.</li><li>ضيف القريش والليمون والزعتر والملح.</li><li>قلّب برفق وقدمها.</li></ol>
+      </div>
+    </div>
+    <div class="tip">القريش أرخص جبنة بروتين: ١١ جم بروتين لكل ١٠٠ جم.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">11</div>
+      <div class="ttl"><h2>بطاطس مسلوقة بالبيض</h2>
+        <div class="meta">غدا · 25 دقيقة · 340 كالوري · 22 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٢ بطاطس متوسطة</li><li>٣ بيضات</li><li>بقدونس وليمون</li><li>ملح وفلفل وكمون</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>اسلق البطاطس والبيض ١٥ دقيقة.</li><li>قشّر البطاطس وقطّعها حلقات.</li><li>قطّع البيض فوقها.</li><li>رش الليمون والبقدونس والبهارات.</li></ol>
+      </div>
+    </div>
+    <div class="tip">البطاطس المسلوقة بتشبع جداً مقابل سعراتها.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">12</div>
+      <div class="ttl"><h2>كبدة إسكندراني بالفرن</h2>
+        <div class="meta">غدا · 30 دقيقة · 290 كالوري · 34 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٣٠٠ جم كبدة</li><li>توم وليمون وكمون</li><li>فلفل أخضر وطماطم</li><li>ملح وفلفل</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>نضّف الكبدة وقطّعها مكعبات.</li><li>تبّلها بالتوم والليمون والكمون والملح.</li><li>حطها في صينية مع الفلفل والطماطم.</li><li>فرن ٢٠٠° لمدة ١٥ دقيقة بس (عشان متبقاش ناشفة).</li></ol>
+      </div>
+    </div>
+    <div class="tip">الكبدة مخزن حديد وفيتامين ب١٢ — مرة في الأسبوع كفاية.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">13</div>
+      <div class="ttl"><h2>سلطة تونة وذرة</h2>
+        <div class="meta">سناك · 8 دقيقة · 250 كالوري · 26 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>علبة تونة</li><li>٣ ملاعق ذرة مسلوقة</li><li>خس وطماطم وخيار</li><li>ليمون وملح وفلفل</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>صفّي التونة والذرة.</li><li>قطّع الخضار في طبق.</li><li>ضيف التونة والذرة والليمون والملح.</li><li>قلّب وكلها على طول.</li></ol>
+      </div>
+    </div>
+    <div class="tip">وجبة سريعة قبل الجيم أو بين المحاضرات.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">14</div>
+      <div class="ttl"><h2>كوسة بالبشاميل الخفيف</h2>
+        <div class="meta">غدا · 45 دقيقة · 330 كالوري · 26 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>٣ كوسات</li><li>٢٠٠ جم فراخ مفرومة</li><li>كوباية لبن</li><li>ملعقة دقيق</li><li>ملح وفلفل وجوزة الطيب</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>قطّع الكوسة شرائح واسلقها ٥ دقايق.</li><li>حمّر الفراخ المفرومة في طاسة تيفال.</li><li>اعمل بشاميل خفيف من اللبن والدقيق على نار هادية.</li><li>رتّب الكوسة والفراخ والبشاميل في صينية.</li><li>فرن ٢٠٠° لمدة ٢٠ دقيقة.</li></ol>
+      </div>
+    </div>
+    <div class="tip">البشاميل باللبن بدل الزبدة بيقلل السعرات للنص.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">15</div>
+      <div class="ttl"><h2>شيك لبن وموز وقرفة</h2>
+        <div class="meta">سناك · 5 دقيقة · 230 كالوري · 14 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>كوباية لبن</li><li>نص موزة</li><li>رشة قرفة</li><li>٣ ملاعق شوفان (اختياري)</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>حط كل حاجة في الخلاط.</li><li>اضرب ٣٠ ثانية واشربها فوراً.</li></ol>
+      </div>
+    </div>
+    <div class="tip">بديل طبيعي لمشروبات الطاقة قبل المذاكرة.</div>
+  </article>
+  <article class="rec">
+    <header>
+      <div class="num">16</div>
+      <div class="ttl"><h2>طبق خضار مشوي بالفراخ</h2>
+        <div class="meta">عشا · 35 دقيقة · 300 كالوري · 40 جم بروتين</div></div>
+    </header>
+    <div class="cols">
+      <div class="col">
+        <h3>المكونات</h3>
+        <ul><li>١٥٠ جم صدر فراخ</li><li>بروكلي وكوسة وجزر وفلفل</li><li>ليمون وتوم وبهارات</li><li>ملح وفلفل</li></ul>
+      </div>
+      <div class="col">
+        <h3>الطريقة</h3>
+        <ol><li>قطّع الخضار قطع متساوية.</li><li>تبّل الفراخ بالليمون والتوم والبهارات.</li><li>رتّب كله في صينية بورق زبدة.</li><li>فرن ٢٠٠° لمدة ٢٥ دقيقة.</li></ol>
+      </div>
+    </div>
+    <div class="tip">صينية واحدة = عشا كامل في ٥ دقايق تحضير.</div>
+  </article>
+
+<section class="shop">
+  <h2>قائمة تسوق الأسبوع</h2>
+  <div class="cols2">
+    <div>
+      <h3 style="font-family:'Noto Kufi Arabic';color:#127A57">بروتين</h3>
+      <ul>
+        <li>بيض — ٣٠ بيضة</li>
+        <li>صدور فراخ — ٢ كجم</li>
+        <li>فراخ مفرومة — ١ كجم</li>
+        <li>تونة معلبة — ٦ علب</li>
+        <li>سمك بلطي — ٢ سمكة</li>
+        <li>جبنة قريش — ١ كجم</li>
+        <li>زبادي طبيعي/يوناني — ١٠ علب</li>
+        <li>لبن — ٤ لتر</li>
+        <li>كبدة — ٣٠٠ جم</li>
+      </ul>
+      <h3 style="font-family:'Noto Kufi Arabic';color:#127A57">نشويات</h3>
+      <ul>
+        <li>رز — ١ كجم</li>
+        <li>شوفان — ٥٠٠ جم</li>
+        <li>عدس أصفر — ٥٠٠ جم</li>
+        <li>فول — ١ كجم</li>
+        <li>بطاطس — ١ كجم</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-family:'Noto Kufi Arabic';color:#127A57">خضار وفواكه</h3>
+      <ul>
+        <li>خيار وطماطم — ٢ كجم</li>
+        <li>خس وبقدونس وبصل أخضر</li>
+        <li>كوسة وبروكلي وجزر</li>
+        <li>فلفل ألوان</li>
+        <li>بصل وتوم</li>
+        <li>ليمون — ١ كجم</li>
+        <li>موز وتفاح وبرتقان</li>
+      </ul>
+      <h3 style="font-family:'Noto Kufi Arabic';color:#127A57">باقي الحاجات</h3>
+      <ul>
+        <li>لوز — ٢٥٠ جم</li>
+        <li>بهارات: كمون، زعتر، قرفة، فلفل أسود</li>
+        <li>ورق زبدة</li>
+        <li>مياه معدنية</li>
+      </ul>
+    </div>
+  </div>
+  <p class="endnote">القيم الغذائية في الكتاب تقديرية للاسترشاد. لو عندك أي حالة صحية أو بتاخد دوا، استشير دكتور الأول.</p>
+</section>
+
+</body></html>
